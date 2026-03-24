@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { getCurrentPrice, isThaiTicker } from '../data/mockStocks';
+import { yahooUrl } from '../utils/yahooProxy';
 
 const FINNHUB_KEY = import.meta.env.VITE_FINNHUB_API_KEY;
 const REFRESH_INTERVAL_MS = 30_000; // 30 seconds
@@ -17,7 +18,7 @@ async function fetchFinnhubPrice(ticker) {
 // Uses Yahoo Finance v8 chart endpoint — v7 is blocked (Unauthorized)
 async function fetchYahooPrice(ticker) {
   const res = await fetch(
-    `/api/yahoo/v8/finance/chart/${ticker}?interval=1d&range=1d`
+    yahooUrl(`v8/finance/chart/${ticker}?interval=1d&range=1d`)
   );
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const data = await res.json();

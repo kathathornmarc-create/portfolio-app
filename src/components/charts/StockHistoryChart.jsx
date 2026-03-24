@@ -5,10 +5,11 @@ import {
 } from 'recharts';
 import { generatePriceHistory, isThaiTicker } from '../../data/mockStocks';
 import { formatPrice, formatShortDate } from '../../utils/formatters';
+import { yahooUrl } from '../../utils/yahooProxy';
 
 async function fetchYahooHistory(ticker) {
   const res = await fetch(
-    `/api/yahoo/v8/finance/chart/${ticker}?interval=1d&range=1y`
+    yahooUrl(`v8/finance/chart/${ticker}?interval=1d&range=1y`)
   );
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const data = await res.json();

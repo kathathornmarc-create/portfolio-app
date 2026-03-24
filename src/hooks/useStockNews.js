@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { isThaiTicker } from '../data/mockStocks';
+import { yahooUrl } from '../utils/yahooProxy';
 
 const FINNHUB_KEY = import.meta.env.VITE_FINNHUB_API_KEY;
 
@@ -32,7 +33,7 @@ async function fetchFinnhubNews(ticker) {
 
 async function fetchYahooNews(ticker) {
   // Use Yahoo Finance v8 chart endpoint with news
-  const res = await fetch(`/api/yahoo/v8/finance/chart/${ticker}?interval=1d&range=5d&includeNews=true`);
+  const res = await fetch(yahooUrl(`v8/finance/chart/${ticker}?interval=1d&range=5d&includeNews=true`));
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const data = await res.json();
   // Yahoo sometimes nests news differently

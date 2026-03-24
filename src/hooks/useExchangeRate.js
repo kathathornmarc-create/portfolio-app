@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { yahooUrl } from '../utils/yahooProxy';
 
 // All rates are fetched as XXXUSD=X (how much 1 XXX = in USD)
 // For USD itself the rate is 1.
@@ -24,7 +25,7 @@ const FALLBACK_RATES = {
 };
 
 async function fetchYahooRate(pair) {
-  const res = await fetch(`/api/yahoo/v8/finance/chart/${pair}?interval=1d&range=1d`);
+  const res = await fetch(yahooUrl(`v8/finance/chart/${pair}?interval=1d&range=1d`));
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const data = await res.json();
   const price = data?.chart?.result?.[0]?.meta?.regularMarketPrice;
